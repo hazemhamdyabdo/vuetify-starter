@@ -1,10 +1,48 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+// Reactive data
+const selectedFilter = ref('All Missions')
+const currentPage = ref(1)
+const itemsPerPage = ref(10)
+
+// Sample data
+const filterOptions = ['All Missions', 'Active', 'Completed', 'Failed']
+
+const sampleMissions = [
+  { id: 'M-001', status: 'Active', location: 'Site Alpha', date: '15 AUG, 2025 - 09:45 AM' },
+  { id: 'M-002', status: 'Completed', location: 'Site Beta', date: '22 AUG, 2025 - 11:30 AM' },
+  { id: 'M-003', status: 'Failed', location: 'Site Gamma', date: '29 AUG, 2025 - 04:12 PM' },
+  { id: 'M-004', status: 'Active', location: 'Site Delta', date: '05 SEP, 2025 - 01:20 PM' },
+  { id: 'M-005', status: 'Completed', location: 'Site Echo', date: '12 SEP, 2025 - 10:05 AM' },
+]
+
+// Computed properties
+const totalPages = computed(() => Math.ceil(sampleMissions.length / itemsPerPage.value))
+
+// Methods
+function getStatusColor(status: string) {
+  switch (status) {
+    case 'Active':
+      return 'brand-500'
+    case 'Completed':
+      return 'success'
+    case 'Failed':
+      return 'error'
+    default:
+      return 'neutrals-400'
+  }
+}
+</script>
+
 <template>
   <div class="figma-design-example">
     <!-- Dashboard Header -->
-    <div class="bg-neutrals-white px-3xl py-xl border-neutrals-100" style="border-bottom: 1px solid;">
-      <h1 class="heading-sm-medium color-neutrals-900">
-        Drone Mining Dashboard
-      </h1>
+    <div
+      class="bg-neutrals-white px-3xl py-xl border-neutrals-100"
+      style="border-bottom: 1px solid"
+    >
+      <h1 class="heading-sm-medium color-neutrals-900">Drone Mining Dashboard</h1>
       <p class="body-text-md-book color-neutrals-600 my-s">
         Monitor your mining operations with real-time data
       </p>
@@ -17,18 +55,18 @@
         <v-card class="bg-neutrals-white rounded-s" elevation="0">
           <v-card-text class="p-xl">
             <div class="d-flex align-center gap-s mb-m">
-              <v-icon color="brand-500" size="20">mdi-rocket-launch</v-icon>
+              <v-icon color="brand-500" size="20"> mdi-rocket-launch </v-icon>
               <span class="body-text-md-medium color-neutrals-600">Total Missions</span>
             </div>
             <div class="d-flex align-center justify-space-between">
               <div>
                 <h2 class="heading-sm-medium color-neutrals-900">$3,257</h2>
                 <div class="d-flex align-center gap-s mt-s">
-                  <v-icon color="success" size="16">mdi-arrow-up</v-icon>
+                  <v-icon color="success" size="16"> mdi-arrow-up </v-icon>
                   <span class="body-text-sm-book color-success">7.3%</span>
                 </div>
               </div>
-              <div class="chart-placeholder bg-brand-50 rounded-s"></div>
+              <div class="chart-placeholder bg-brand-50 rounded-s" />
             </div>
           </v-card-text>
         </v-card>
@@ -37,18 +75,18 @@
         <v-card class="bg-neutrals-white rounded-s" elevation="0">
           <v-card-text class="p-xl">
             <div class="d-flex align-center gap-s mb-m">
-              <v-icon color="error" size="20">mdi-alert-circle</v-icon>
+              <v-icon color="error" size="20"> mdi-alert-circle </v-icon>
               <span class="body-text-md-medium color-neutrals-600">Critical Alerts</span>
             </div>
             <div class="d-flex align-center justify-space-between">
               <div>
                 <h2 class="heading-sm-medium color-neutrals-900">562,195</h2>
                 <div class="d-flex align-center gap-s mt-s">
-                  <v-icon color="error" size="16">mdi-arrow-up</v-icon>
+                  <v-icon color="error" size="16"> mdi-arrow-up </v-icon>
                   <span class="body-text-sm-book color-error">15.3%</span>
                 </div>
               </div>
-              <div class="chart-placeholder bg-brand-50 rounded-s"></div>
+              <div class="chart-placeholder bg-brand-50 rounded-s" />
             </div>
           </v-card-text>
         </v-card>
@@ -57,18 +95,18 @@
         <v-card class="bg-neutrals-white rounded-s" elevation="0">
           <v-card-text class="p-xl">
             <div class="d-flex align-center gap-s mb-m">
-              <v-icon color="success" size="20">mdi-check-circle</v-icon>
+              <v-icon color="success" size="20"> mdi-check-circle </v-icon>
               <span class="body-text-md-medium color-neutrals-600">Success Rate</span>
             </div>
             <div class="d-flex align-center justify-space-between">
               <div>
                 <h2 class="heading-sm-medium color-neutrals-900">959,562</h2>
                 <div class="d-flex align-center gap-s mt-s">
-                  <v-icon color="success" size="16">mdi-arrow-up</v-icon>
+                  <v-icon color="success" size="16"> mdi-arrow-up </v-icon>
                   <span class="body-text-sm-book color-success">15.3%</span>
                 </div>
               </div>
-              <div class="chart-placeholder bg-brand-50 rounded-s"></div>
+              <div class="chart-placeholder bg-brand-50 rounded-s" />
             </div>
           </v-card-text>
         </v-card>
@@ -80,8 +118,8 @@
       <div class="d-flex align-center justify-space-between mb-xl">
         <h2 class="heading-sm-medium color-neutrals-900">Recent Missions</h2>
         <div class="d-flex align-center gap-m">
-          <v-btn 
-            variant="outlined" 
+          <v-btn
+            variant="outlined"
             color="neutrals-400"
             class="body-text-md-medium"
             prepend-icon="mdi-filter"
@@ -100,7 +138,7 @@
       </div>
 
       <!-- Sample Table -->
-      <v-table class="rounded-s border-neutrals-100" style="border: 1px solid;">
+      <v-table class="rounded-s border-neutrals-100" style="border: 1px solid">
         <thead class="bg-neutrals-25">
           <tr>
             <th class="body-text-md-medium color-neutrals-600 px-xl py-m">Mission ID</th>
@@ -112,9 +150,11 @@
         </thead>
         <tbody>
           <tr v-for="mission in sampleMissions" :key="mission.id">
-            <td class="body-text-md-book color-neutrals-900 px-xl py-m">{{ mission.id }}</td>
+            <td class="body-text-md-book color-neutrals-900 px-xl py-m">
+              {{ mission.id }}
+            </td>
             <td class="px-xl py-m">
-              <v-chip 
+              <v-chip
                 :color="getStatusColor(mission.status)"
                 size="small"
                 class="body-text-sm-medium"
@@ -122,15 +162,14 @@
                 {{ mission.status }}
               </v-chip>
             </td>
-            <td class="body-text-md-book color-neutrals-600 px-xl py-m">{{ mission.location }}</td>
-            <td class="body-text-md-book color-neutrals-600 px-xl py-m">{{ mission.date }}</td>
+            <td class="body-text-md-book color-neutrals-600 px-xl py-m">
+              {{ mission.location }}
+            </td>
+            <td class="body-text-md-book color-neutrals-600 px-xl py-m">
+              {{ mission.date }}
+            </td>
             <td class="px-xl py-m">
-              <v-btn 
-                icon="mdi-dots-horizontal" 
-                variant="text" 
-                size="small"
-                color="neutrals-400"
-              />
+              <v-btn icon="mdi-dots-horizontal" variant="text" size="small" color="neutrals-400" />
             </td>
           </tr>
         </tbody>
@@ -139,7 +178,7 @@
       <!-- Pagination -->
       <div class="d-flex align-center justify-space-between mt-xl">
         <div class="d-flex align-center gap-s">
-          <v-icon color="neutrals-400" size="14">mdi-information</v-icon>
+          <v-icon color="neutrals-400" size="14"> mdi-information </v-icon>
           <span class="body-text-md-book color-neutrals-500">30,365 in total</span>
         </div>
         <div class="d-flex align-center gap-3xl">
@@ -164,44 +203,6 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { ref, computed } from 'vue'
-
-// Reactive data
-const selectedFilter = ref('All Missions')
-const currentPage = ref(1)
-const itemsPerPage = ref(10)
-
-// Sample data
-const filterOptions = [
-  'All Missions',
-  'Active',
-  'Completed',
-  'Failed'
-]
-
-const sampleMissions = [
-  { id: 'M-001', status: 'Active', location: 'Site Alpha', date: '15 AUG, 2025 - 09:45 AM' },
-  { id: 'M-002', status: 'Completed', location: 'Site Beta', date: '22 AUG, 2025 - 11:30 AM' },
-  { id: 'M-003', status: 'Failed', location: 'Site Gamma', date: '29 AUG, 2025 - 04:12 PM' },
-  { id: 'M-004', status: 'Active', location: 'Site Delta', date: '05 SEP, 2025 - 01:20 PM' },
-  { id: 'M-005', status: 'Completed', location: 'Site Echo', date: '12 SEP, 2025 - 10:05 AM' },
-]
-
-// Computed properties
-const totalPages = computed(() => Math.ceil(sampleMissions.length / itemsPerPage.value))
-
-// Methods
-const getStatusColor = (status: string) => {
-  switch (status) {
-    case 'Active': return 'brand-500'
-    case 'Completed': return 'success'
-    case 'Failed': return 'error'
-    default: return 'neutrals-400'
-  }
-}
-</script>
 
 <style lang="scss" scoped>
 .figma-design-example {
@@ -240,7 +241,7 @@ const getStatusColor = (status: string) => {
     background-color: var(--color-neutrals-25);
     border-bottom: 1px solid var(--color-neutrals-100);
   }
-  
+
   .v-table__wrapper > table > tbody > tr > td {
     border-bottom: 1px solid var(--color-neutrals-100);
   }
@@ -254,7 +255,7 @@ const getStatusColor = (status: string) => {
 
 :deep(.v-select) {
   font-family: var(--font-family-body);
-  
+
   .v-field {
     border-radius: var(--border-radius-s);
   }

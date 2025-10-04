@@ -1,13 +1,13 @@
-import 'vuetify/styles'
-import '@mdi/font/css/materialdesignicons.css'
-
+import { useI18n } from 'vue-i18n'
 import { createVuetify } from 'vuetify'
+
 import { aliases, mdi } from 'vuetify/iconsets/mdi'
 import { createVueI18nAdapter } from 'vuetify/locale/adapters/vue-i18n'
 import { theme } from '../constants/theme'
-
 import i18n from './i18n'
-import { useI18n } from 'vue-i18n'
+
+import 'vuetify/styles'
+import '@mdi/font/css/materialdesignicons.css'
 
 export default createVuetify({
   icons: {
