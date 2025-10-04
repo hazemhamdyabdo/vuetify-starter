@@ -10,8 +10,6 @@ console.log(router)
     Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
     documentation
   </p>
-  <VBtn @click="count++">Button</VBtn>
-  <p>{{ count }}</p>
+  <VBtn @click="count++" color="warning-alpha-30">Button</VBtn>
+  <p class="text-100 font-500" v-text="count"></p>
 </template>
-
-<style scoped></style>
