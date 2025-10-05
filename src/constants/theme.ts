@@ -3,8 +3,8 @@ export const theme = {
   themes: {
     light: {
       colors: {
-        white: '#FFFFFF',
-        black: '#000000',
+        'white': '#FFFFFF',
+        'black': '#000000',
 
         'neutral-25': '#F8FAFC',
         'neutral-50': '#F1F5F9',
@@ -79,6 +79,11 @@ export const theme = {
         'violet-700': '#6D28D9',
         'violet-800': '#5821B6',
         'violet-900': '#4C1D95',
+      },
+    },
+    dark: {
+      colors: {
+        white: '#000000',
       },
     },
   },

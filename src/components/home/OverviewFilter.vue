@@ -81,15 +81,84 @@ const datasetTabs = [
 ]
 
 const headers = [
-  { title: 'Name', key: 'name' },
-  { title: 'Email', key: 'email' },
-  { title: 'Role', key: 'role' },
+  { key: 'uploadName', title: 'Upload Name' },
+  { key: 'location', title: 'Location' },
+  { key: 'sensorType', title: 'Sensor Type' },
+  { key: 'status', title: 'Status' },
+  { key: 'uploadedOn', title: 'Uploaded on' },
 ]
 
 const parsers = [
-  { name: 'Parser 1', email: 'parser1@example.com', role: 'Admin' },
-  { name: 'Parser 2', email: 'parser2@example.com', role: 'User' },
-  { name: 'Parser 3', email: 'parser3@example.com', role: 'Admin' },
+  {
+    uploadName: 'Mission_01',
+    location: '(32.7767, 35.24)',
+    sensorType: ['GPR', 'Magnometer'],
+    status: 'Processing',
+    uploadedOn: '15 Aug, 2025 - 09:45 AM',
+  },
+  {
+    uploadName: 'Area_East',
+    location: '(32.7663, 35.24)',
+    sensorType: ['Hyperspectral'],
+    status: 'Processing',
+    uploadedOn: '22 Aug, 2025 - 11:30 AM',
+  },
+  {
+    uploadName: 'Site_North',
+    location: '(32.7652, 35.24)',
+    sensorType: ['LIDAR'],
+    status: 'Validated',
+    uploadedOn: '29 Aug, 2025 - 04:12 PM',
+  },
+  {
+    uploadName: 'Mission_02',
+    location: '(32.7545, 35.24)',
+    sensorType: ['GPR', 'Magnometer'],
+    status: 'Dismissed',
+    uploadedOn: '05 Sep, 2025 - 01:20 PM',
+  },
+  {
+    uploadName: 'Area_East',
+    location: '(32.7652, 35.24)',
+    sensorType: ['Hyperspectral'],
+    status: 'Dismissed',
+    uploadedOn: '12 Sep, 2025 - 10:05 AM',
+  },
+  {
+    uploadName: 'Area_East',
+    location: '(32.7767, 35.24)',
+    sensorType: ['LIDAR'],
+    status: 'Error',
+    uploadedOn: '19 Sep, 2025 - 03:15 PM',
+  },
+  {
+    uploadName: 'Mission_02',
+    location: '(32.7545, 35.24)',
+    sensorType: ['LIDAR'],
+    status: 'Validated',
+    uploadedOn: '26 Sep, 2025 - 08:50 AM',
+  },
+  {
+    uploadName: 'Mission_01',
+    location: '(32.7545, 35.24)',
+    sensorType: ['Hyperspectral'],
+    status: 'Active',
+    uploadedOn: '03 Oct, 2025 - 06:00 PM',
+  },
+  {
+    uploadName: 'Cell content',
+    location: '(32.7545, 35.24)',
+    sensorType: ['Magnometer'],
+    status: 'Active',
+    uploadedOn: '10 Oct, 2025 - 12:30 PM',
+  },
+  {
+    uploadName: 'Cell content',
+    location: '(32.7545, 35.24)',
+    sensorType: ['Hyperspectral'],
+    status: 'Active',
+    uploadedOn: '17 Oct, 2025 - 05:45 PM',
+  },
 ]
 
 const meta = {
@@ -102,10 +171,10 @@ const search = ref('')
 <template>
   <VContainer fluid class="pa-0 d-flex flex-column ga-5">
     <section class="d-flex align-center gap-2 justify-space-between">
-      <h3 class="text-24 font-500" v-text="'Overview'" />
+      <h3 class="page-title" v-text="'Overview'" />
 
       <section class="d-flex align-center ga-2">
-        <VCard v-for="item in items" :key="item.title" variant="outlined" rounded="md" class=" border-sm bg-white pa-3 d-flex align-center justify-space-between ga-8">
+        <VCard v-for="item in items" :key="item.title" variant="outlined" rounded="md" class=" border-sm bg-white pa-2 d-flex align-center justify-space-between ga-8">
           <div class="d-flex align-center ga-2">
             <SvgIcon :name="item.icon" />
             <p class="text-neutral-500 font-300">
@@ -138,7 +207,7 @@ const search = ref('')
     <section>
       <v-tabs
         v-model="tab"
-        class="pa-2  text-neutral-500 rounded-md"
+        class="pa-2  text-neutral-500 rounded-md mb-2"
         selected-class="text-white"
         height="56"
       >
@@ -148,7 +217,7 @@ const search = ref('')
           :text="item.name"
           :value="item.value"
           height="40"
-          class="rounded-md"
+          class="rounded-md text-capitalize"
           selected-class="border-0 bg-brand-500 rounded font-600 text-capitalize rounded-md"
         />
       </v-tabs>
@@ -175,9 +244,7 @@ const search = ref('')
               </div>
               <VBtn variant="outlined" color="neutral-200 rounded-md " height="45">
                 <SvgIcon name="setting-4" class="me-2" />
-                <span class="font-400 text-14 text-neutral-400 text-capitalize">
-                  Filter
-                </span>
+                <span class="font-400 text-14 text-neutral-400 text-capitalize" v-text="'Filter'" />
               </VBtn>
             </div>
             <VDataTable
@@ -190,7 +257,16 @@ const search = ref('')
               class="group-data-table mt-4"
               style="height: 70vh"
               show-select
-            />
+            >
+              <template #item.sensorType="{ item }">
+                <span v-for="(sensorType, index) in item.sensorType" :key="index">
+                  {{ sensorType }} {{ index < item.sensorType.length - 1 ? ', ' : '' }}
+                </span>
+              </template>
+              <template #item.status="{ item }">
+                <span :class="item.status === 'Active' ? 'text-success bg-success-50' : 'text-error bg-error-50'" class="font-500 pa-2 rounded-md" v-text="item.status" />
+              </template>
+            </VDataTable>
           </VCard>
         </v-window-item>
         <v-window-item :value="2">

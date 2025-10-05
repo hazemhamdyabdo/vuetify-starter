@@ -34,7 +34,9 @@ function navigationDrawer(isMounted: boolean) {
       <Bar class="mt-0" @rail:switch="navigationDrawer" />
 
       <v-main class="bg-neutral-50  h-100 overflow-y-auto pa-0" style="border-radius: 15px; ;  border: 1px solid #E2E8F0">
-        <router-view />
+        <VContainer fluid class="rounded-lg h-100">
+          <router-view />
+        </VContainer>
       </v-main>
     </section>
   </v-layout>

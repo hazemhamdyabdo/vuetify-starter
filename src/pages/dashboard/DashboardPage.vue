@@ -14,7 +14,7 @@ function handleLogout() {
 </script>
 
 <template>
-  <VContainer fluid class="rounded-lg h-100">
+  <section>
     <OverviewFilter />
-  </VContainer>
+  </section>
 </template>

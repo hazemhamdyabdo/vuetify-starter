@@ -23,6 +23,8 @@ export default createVuetify({
       mdi,
     },
   },
+  display: {
+  },
   theme,
   defaults: {
     global: {

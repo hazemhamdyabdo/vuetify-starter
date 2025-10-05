@@ -4,16 +4,16 @@ import SvgIcon from '../app/SvgIcon.vue'
 // prettier-ignore
 
 const mainLinks = [
-  { to: '/parsers', icon: 'menu-btn', title: 'Parsers' },
-  { to: '/analyzer', icon: 'activity', title: 'Analyzer' },
-  { to: '/builder', icon: 'map', title: 'Builder' },
+  { to: '/dashboard/home', icon: 'menu-btn', title: 'Home' },
+  { to: '/dashboard/activities', icon: 'activity', title: 'Activities' },
+  { to: '/dashboard/settings/info', icon: 'map', title: 'Settings' },
 ]
 
 const dataLinks = [
-  { to: '/activities', icon: 'document-upload', title: 'Activities' },
-  { to: '/settings/info', icon: 'Union', title: 'Settings' },
-  { to: '/settings/info', icon: 'chart', title: 'Settings' },
-  { to: '/settings/info', icon: 'note', title: 'Settings' },
+  { to: '/dashboard/projects', icon: 'document-upload', title: 'Projects' },
+  { to: '/dashboard/settings/info', icon: 'Union', title: 'Settings' },
+  { to: '/dashboard/settings/info', icon: 'chart', title: 'Settings' },
+  { to: '/dashboard/settings/info', icon: 'note', title: 'Settings' },
 ]
 
 const generalLinks = [
@@ -42,7 +42,7 @@ const generalLinks = [
           Main
         </p>
         <router-link v-for="link in mainLinks" :key="link.to" :to="link.to">
-          <v-list-item>
+          <v-list-item base-color="white" :active="link.to === $route.path">
             <v-tooltip bottom>
               <template #activator="{ props }">
                 <div v-bind="props">
@@ -60,7 +60,7 @@ const generalLinks = [
           Data
         </p>
         <router-link v-for="link in dataLinks" :key="link.to" :to="link.to">
-          <v-list-item>
+          <v-list-item base-color="white" :active="link.to === $route.path">
             <v-tooltip bottom>
               <template #activator="{ props }">
                 <div v-bind="props">
