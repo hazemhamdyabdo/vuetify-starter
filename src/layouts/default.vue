@@ -30,10 +30,10 @@ function navigationDrawer(isMounted: boolean) {
 
     <Drawer v-model="isNavDrawerActive" :rail="rail" />
 
-    <section class="w-100 pa-3 h-100" style="border-radius: 15px">
-      <Bar class="mt-3" @rail:switch="navigationDrawer" />
+    <section class="w-100 ma-3  bg-white" style="border-radius: 15px; height: calc(100% - 90px)">
+      <Bar class="mt-0" @rail:switch="navigationDrawer" />
 
-      <v-main class="bg-neutral-50  h-100 overflow-y-auto" style="border-radius: 15px; scrollbar-width: none">
+      <v-main class="bg-neutral-50  h-100 overflow-y-auto pa-0" style="border-radius: 15px; ;  border: 1px solid #E2E8F0">
         <router-view />
       </v-main>
     </section>

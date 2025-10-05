@@ -24,7 +24,7 @@ const generalLinks = [
 </script>
 
 <template>
-  <v-navigation-drawer elevation="0" color="neutral-900" :style="{ position: 'fixed' }" :border="0" :width="70">
+  <v-navigation-drawer elevation="0" color="neutral-900" :style="{ position: 'static' }" :border="0" :width="70">
     <template #prepend>
       <v-list-item lines="two" density="default" class="text-center">
         <v-img src="/DM-logo.png" width="120" class="mx-auto" />

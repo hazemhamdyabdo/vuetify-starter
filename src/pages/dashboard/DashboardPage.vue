@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import FigmaDesignExample from '@/components/FigmaDesignExample.vue'
+import OverviewFilter from '@/components/home/OverviewFilter.vue'
 
 const router = useRouter()
 
@@ -15,6 +15,6 @@ function handleLogout() {
 
 <template>
   <VContainer fluid class="rounded-lg h-100">
-    <FigmaDesignExample />
+    <OverviewFilter />
   </VContainer>
 </template>

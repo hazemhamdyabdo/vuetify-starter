@@ -4,6 +4,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import libs from './lib'
 import router from './router'
+import './styles/main.scss'
 
 const app = createApp(App)
 
