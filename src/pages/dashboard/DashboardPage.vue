@@ -14,9 +14,7 @@ function handleLogout() {
 </script>
 
 <template>
-  <VContainer class="py-10">
-    <VRow>
-      <FigmaDesignExample />
-    </VRow>
+  <VContainer fluid class="rounded-lg h-100">
+    <FigmaDesignExample />
   </VContainer>
 </template>

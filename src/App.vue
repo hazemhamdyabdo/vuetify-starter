@@ -2,7 +2,7 @@
 
 <template>
   <VApp>
-    <VMain>
+    <VMain style="height: 100vh">
       <RouterView />
     </VMain>
   </VApp>

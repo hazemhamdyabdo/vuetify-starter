@@ -25,25 +25,17 @@ function navigationDrawer(isMounted: boolean) {
 </script>
 
 <template>
-  <v-layout>
-    <!-- snackbar -->
+  <v-layout class="bg-neutral-900 h-100">
     <AppSnackbar />
-    <!-- end snackbar -->
 
-    <!-- sidebar -->
     <Drawer v-model="isNavDrawerActive" :rail="rail" />
-    <!-- end sidebar -->
 
-    <!-- navbar -->
-    <Bar @rail:switch="navigationDrawer" />
-    <!-- end navbar -->
+    <section class="w-100 pa-3 h-100" style="border-radius: 15px">
+      <Bar class="mt-3" @rail:switch="navigationDrawer" />
 
-    <!-- content -->
-    <v-main>
-      <div class="pa-4 pa-lg-6">
+      <v-main class="bg-neutral-50  h-100 overflow-y-auto" style="border-radius: 15px; scrollbar-width: none">
         <router-view />
-      </div>
-    </v-main>
-    <!-- end content -->
+      </v-main>
+    </section>
   </v-layout>
 </template>

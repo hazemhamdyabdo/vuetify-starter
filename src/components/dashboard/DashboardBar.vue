@@ -8,7 +8,7 @@ const { lgAndUp } = useDisplay()
 </script>
 
 <template>
-  <v-app-bar :style="{ position: 'fixed' }" elevation="0" prominent>
+  <v-app-bar :style="{ position: 'fixed', width: 'calc(100% - 85px)', borderRadius: '0px 10px 0 0' }" elevation="0" prominent>
     <v-app-bar-nav-icon
       variant="text"
       color="grey-darken-1"

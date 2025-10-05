@@ -36,13 +36,15 @@ function getStatusColor(status: string) {
 </script>
 
 <template>
-  <div class="figma-design-example">
+  <div class="figma-design-example ">
     <!-- Dashboard Header -->
     <div
       class="bg-neutrals-white px-3xl py-xl border-neutrals-100"
       style="border-bottom: 1px solid"
     >
-      <h1 class="heading-sm-medium color-neutrals-900">Drone Mining Dashboard</h1>
+      <h1 class="heading-sm-medium color-neutrals-900">
+        Drone Mining Dashboard
+      </h1>
       <p class="body-text-md-book color-neutrals-600 my-s">
         Monitor your mining operations with real-time data
       </p>
@@ -55,14 +57,20 @@ function getStatusColor(status: string) {
         <v-card class="bg-neutrals-white rounded-s" elevation="0">
           <v-card-text class="p-xl">
             <div class="d-flex align-center gap-s mb-m">
-              <v-icon color="brand-500" size="20"> mdi-rocket-launch </v-icon>
+              <v-icon color="brand-500" size="20">
+                mdi-rocket-launch
+              </v-icon>
               <span class="body-text-md-medium color-neutrals-600">Total Missions</span>
             </div>
             <div class="d-flex align-center justify-space-between">
               <div>
-                <h2 class="heading-sm-medium color-neutrals-900">$3,257</h2>
+                <h2 class="heading-sm-medium color-neutrals-900">
+                  $3,257
+                </h2>
                 <div class="d-flex align-center gap-s mt-s">
-                  <v-icon color="success" size="16"> mdi-arrow-up </v-icon>
+                  <v-icon color="success" size="16">
+                    mdi-arrow-up
+                  </v-icon>
                   <span class="body-text-sm-book color-success">7.3%</span>
                 </div>
               </div>
@@ -75,14 +83,20 @@ function getStatusColor(status: string) {
         <v-card class="bg-neutrals-white rounded-s" elevation="0">
           <v-card-text class="p-xl">
             <div class="d-flex align-center gap-s mb-m">
-              <v-icon color="error" size="20"> mdi-alert-circle </v-icon>
+              <v-icon color="error" size="20">
+                mdi-alert-circle
+              </v-icon>
               <span class="body-text-md-medium color-neutrals-600">Critical Alerts</span>
             </div>
             <div class="d-flex align-center justify-space-between">
               <div>
-                <h2 class="heading-sm-medium color-neutrals-900">562,195</h2>
+                <h2 class="heading-sm-medium color-neutrals-900">
+                  562,195
+                </h2>
                 <div class="d-flex align-center gap-s mt-s">
-                  <v-icon color="error" size="16"> mdi-arrow-up </v-icon>
+                  <v-icon color="error" size="16">
+                    mdi-arrow-up
+                  </v-icon>
                   <span class="body-text-sm-book color-error">15.3%</span>
                 </div>
               </div>
@@ -95,14 +109,20 @@ function getStatusColor(status: string) {
         <v-card class="bg-neutrals-white rounded-s" elevation="0">
           <v-card-text class="p-xl">
             <div class="d-flex align-center gap-s mb-m">
-              <v-icon color="success" size="20"> mdi-check-circle </v-icon>
+              <v-icon color="success" size="20">
+                mdi-check-circle
+              </v-icon>
               <span class="body-text-md-medium color-neutrals-600">Success Rate</span>
             </div>
             <div class="d-flex align-center justify-space-between">
               <div>
-                <h2 class="heading-sm-medium color-neutrals-900">959,562</h2>
+                <h2 class="heading-sm-medium color-neutrals-900">
+                  959,562
+                </h2>
                 <div class="d-flex align-center gap-s mt-s">
-                  <v-icon color="success" size="16"> mdi-arrow-up </v-icon>
+                  <v-icon color="success" size="16">
+                    mdi-arrow-up
+                  </v-icon>
                   <span class="body-text-sm-book color-success">15.3%</span>
                 </div>
               </div>
@@ -116,7 +136,9 @@ function getStatusColor(status: string) {
     <!-- Data Table Section -->
     <div class="bg-neutrals-white p-3xl">
       <div class="d-flex align-center justify-space-between mb-xl">
-        <h2 class="heading-sm-medium color-neutrals-900">Recent Missions</h2>
+        <h2 class="heading-sm-medium color-neutrals-900">
+          Recent Missions
+        </h2>
         <div class="d-flex align-center gap-m">
           <v-btn
             variant="outlined"
@@ -141,11 +163,21 @@ function getStatusColor(status: string) {
       <v-table class="rounded-s border-neutrals-100" style="border: 1px solid">
         <thead class="bg-neutrals-25">
           <tr>
-            <th class="body-text-md-medium color-neutrals-600 px-xl py-m">Mission ID</th>
-            <th class="body-text-md-medium color-neutrals-600 px-xl py-m">Status</th>
-            <th class="body-text-md-medium color-neutrals-600 px-xl py-m">Location</th>
-            <th class="body-text-md-medium color-neutrals-600 px-xl py-m">Date</th>
-            <th class="body-text-md-medium color-neutrals-600 px-xl py-m">Actions</th>
+            <th class="body-text-md-medium color-neutrals-600 px-xl py-m">
+              Mission ID
+            </th>
+            <th class="body-text-md-medium color-neutrals-600 px-xl py-m">
+              Status
+            </th>
+            <th class="body-text-md-medium color-neutrals-600 px-xl py-m">
+              Location
+            </th>
+            <th class="body-text-md-medium color-neutrals-600 px-xl py-m">
+              Date
+            </th>
+            <th class="body-text-md-medium color-neutrals-600 px-xl py-m">
+              Actions
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -178,7 +210,9 @@ function getStatusColor(status: string) {
       <!-- Pagination -->
       <div class="d-flex align-center justify-space-between mt-xl">
         <div class="d-flex align-center gap-s">
-          <v-icon color="neutrals-400" size="14"> mdi-information </v-icon>
+          <v-icon color="neutrals-400" size="14">
+            mdi-information
+          </v-icon>
           <span class="body-text-md-book color-neutrals-500">30,365 in total</span>
         </div>
         <div class="d-flex align-center gap-3xl">
