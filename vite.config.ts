@@ -5,6 +5,7 @@ import Unimport from 'unimport/unplugin'
 import { defineConfig } from 'vite'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import vuetify from 'vite-plugin-vuetify'
+import svgLoader from 'vite-svg-loader'
 
 export default defineConfig({
   plugins: [
@@ -23,6 +24,7 @@ export default defineConfig({
         vueTemplate: true,
       },
     }),
+    svgLoader(),
   ],
   resolve: {
     alias: {
