@@ -6,7 +6,7 @@ export interface Mission {
   name: string
   sensors: string[]
   geotag: string
-  status: 'Finished' | 'ReadyToPreProcess' | 'Processing'
+  status: 'Finished' | 'ReadyToPreProcess' | 'Processing' | 'Dismissed'
   duration: string
 }
 const missions: Mission[] = [
@@ -66,6 +66,14 @@ const missions: Mission[] = [
     status: 'Processing',
     duration: '00:03:25',
   },
+  {
+    id: '8',
+    name: 'Mission_01',
+    sensors: ['GPR'],
+    geotag: '32,767,36.50',
+    status: 'Dismissed',
+    duration: '00:03:25',
+  },
 ]
 
 const activeFilter = ref<'All' | 'Finished' | 'PreProcessing' | 'Dismissed'>('All')
@@ -81,11 +89,48 @@ const MISSION_STATUS_META = {
   Finished: { label: 'Finished', bg: 'success-100', text: 'success-700' },
   ReadyToPreProcess: { label: 'Ready to Pre-Process', bg: 'brand-50', text: 'brand-600' },
   Processing: { label: 'Processing', bg: 'warning-100', text: 'warning-600' },
+  Dismissed: { label: 'Dismissed', bg: 'error-100', text: 'error-600' },
 } as const
+
+const missionTabs = [
+  {
+    name: 'All',
+    value: 'All',
+  },
+  {
+    name: 'Finished',
+    value: 'Finished',
+  },
+  {
+    name: 'Pre-Processing',
+    value: 'PreProcessing',
+  },
+  {
+    name: 'Dismissed',
+    value: 'Dismissed',
+  },
+]
 </script>
 
 <template>
   <VCard class="bg-white pa-4" variant="flat" rounded="lg">
+    <v-tabs
+      v-model="activeFilter"
+      class="pa-2  text-neutral-500 rounded-lg mb-2 bg-neutral-25"
+      selected-class="text-white"
+      height="56"
+      grow
+    >
+      <v-tab
+        v-for="item in missionTabs"
+        :key="item.value"
+        :text="item.name"
+        :value="item.value"
+        height="40"
+        class="rounded-10 text-capitalize"
+        selected-class="border-0 bg-brand-500  font-600 text-capitalize "
+      />
+    </v-tabs>
     <section>
       <VCard
         v-for="mission in filteredMissions"

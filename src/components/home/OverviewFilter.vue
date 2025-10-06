@@ -233,7 +233,7 @@ const search = ref('')
           :value="item.value"
           height="40"
           class="rounded-md text-capitalize"
-          selected-class="border-0 bg-brand-500 rounded font-600 text-capitalize rounded-md"
+          selected-class="border-0 bg-brand-500  font-600 text-capitalize rounded-md"
         />
       </v-tabs>
       <v-window v-model="tab">
