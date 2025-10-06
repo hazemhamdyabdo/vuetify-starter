@@ -5,6 +5,7 @@ export const theme = {
       colors: {
         'white': '#FFFFFF',
         'black': '#000000',
+        'surface-variant': '#020617',
 
         'neutral-25': '#F8FAFC',
         'neutral-50': '#F1F5F9',
