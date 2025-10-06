@@ -11,8 +11,31 @@ const { layoutSelection } = useMissionsOrchestrator()
 
 <template>
   <MissionsFilter v-model="layoutSelection" />
-  <MissionsTable v-if="layoutSelection === 'list'" />
-  <MissionsGrid v-else />
+  <Transition name="fade-scale" mode="out-in">
+    <component
+      :is="layoutSelection === 'list' ? MissionsTable : MissionsGrid"
+      :key="layoutSelection"
+    />
+  </Transition>
   <AddMissionDrawer />
   <UploadDataDrawer />
 </template>
+
+<style scoped>
+.fade-scale-enter-active,
+.fade-scale-leave-active {
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.fade-scale-enter-from {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.fade-scale-leave-to {
+  opacity: 0;
+  transform: scale(1.02);
+}
+</style>

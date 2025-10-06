@@ -10,7 +10,30 @@ const { layoutSelection } = useProjectsOrechstrator()
 
 <template>
   <ProjectFilter />
-  <ProjectsTable v-if="layoutSelection === 'list'" />
-  <ProjectGrid v-else />
+  <Transition name="fade-scale" mode="out-in">
+    <component
+      :is="layoutSelection === 'list' ? ProjectsTable : ProjectGrid"
+      :key="layoutSelection"
+    />
+  </Transition>
   <AddProjectDrawer />
 </template>
+
+<style scoped>
+.fade-scale-enter-active,
+.fade-scale-leave-active {
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.fade-scale-enter-from {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.fade-scale-leave-to {
+  opacity: 0;
+  transform: scale(1.02);
+}
+</style>
