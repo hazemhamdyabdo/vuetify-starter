@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import SvgIcon from '@/components/app/SvgIcon.vue'
 import { useProjectsOrechstrator } from '@/composables/projects/useProjectsOrechstrator'
+import SegmentToggle from '../app/SegmentToggle.vue'
 
 const { layoutSelection } = useProjectsOrechstrator()
 </script>
@@ -24,18 +25,7 @@ const { layoutSelection } = useProjectsOrechstrator()
         <SvgIcon name="arrow-down-02" />
       </VCard>
       <VDivider vertical />
-      <v-btn-toggle
-        v-model="layoutSelection" mandatory variant="elevated" class="rounded-md" color="white"
-        base-color="neutral-100"
-      >
-        <v-btn value="grid">
-          <SvgIcon name="row-vertical" />
-        </v-btn>
-
-        <v-btn value="list">
-          <SvgIcon name="folder-open" />
-        </v-btn>
-      </v-btn-toggle>
+      <SegmentToggle v-model="layoutSelection" />
     </div>
   </section>
 </template>

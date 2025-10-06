@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import MissionsFilter from '@/components/missions/MissionsFilter.vue'
+import MissionsGrid from '@/components/missions/MissionsGrid.vue'
 import useNavActions from '@/composables/shared/useNavActions'
 
 const navActions = useNavActions()
@@ -28,5 +30,6 @@ navActions.setActions([
 </script>
 
 <template>
-  hello missions
+  <MissionsFilter />
+  <MissionsGrid />
 </template>

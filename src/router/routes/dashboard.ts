@@ -18,7 +18,7 @@ export const dashboard = [
         component: () => import('@/pages/dashboard/projects/index.vue'),
         children: [
           {
-            name: '',
+            name: 'Projects',
             path: '',
             component: () => import('@/pages/dashboard/projects/Projects.vue'),
           },
