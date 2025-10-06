@@ -33,6 +33,7 @@ export default createVuetify({
     VBtn: {
       color: 'primary',
       variant: 'outlined',
+      height: '40',
     },
     VCard: {
       variant: 'outlined',

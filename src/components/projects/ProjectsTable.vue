@@ -1,6 +1,9 @@
 <script lang="ts" setup>
 import type { VDataTable } from 'vuetify/components'
+import { useProjectsOrechstrator } from '@/composables/Projects/useProjectsOrechstrator'
 import SvgIcon from '../app/SvgIcon.vue'
+
+const { toggleDrawer } = useProjectsOrechstrator()
 
 const search = ref('')
 const headers: VDataTable['$props']['headers'] = [
@@ -175,7 +178,7 @@ function getStatusColor(status: string): { bg: string, text: string } {
       Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy
     </p>
 
-    <VBtn variant="elevated" flat rounded="md" color="brand-400" height="40">
+    <VBtn variant="elevated" flat rounded="md" color="brand-400" height="40" @click="toggleDrawer">
       <div class="d-flex align-center ga-2">
         <VIcon icon="mdi-plus" />
         <p class="text-capitalize font-600">
