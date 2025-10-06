@@ -76,8 +76,16 @@ const flyMissions = [
   },
 ]
 
+const router = useRouter()
+const route = useRoute()
 function goToMissonsPage(id: number) {
-  console.error(id)
+  router.push({
+    name: 'missions_workspace',
+    params: {
+      projectId: route.params.projectId,
+      missionId: id,
+    },
+  })
 }
 
 const statusColors: { [key: string]: { bg: string, text: string } } = {

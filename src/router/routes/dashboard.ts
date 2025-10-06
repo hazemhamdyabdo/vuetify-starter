@@ -27,6 +27,11 @@ export const dashboard = [
             path: ':projectId/missions',
             component: () => import('@/pages/dashboard/projects/Missions.vue'),
           },
+          {
+            name: 'missions_workspace',
+            path: ':projectId/missions/:missionId',
+            component: () => import('@/pages/dashboard/projects/MissionsWorkspace.vue'),
+          },
 
         ],
       },
