@@ -1,11 +1,12 @@
 <script lang="ts" setup>
 import SvgIcon from '@/components/app/SvgIcon.vue'
+import { useProjectsOrechstrator } from '@/composables/projects/useProjectsOrechstrator'
 
-const layoutSelection = ref('list')
+const { layoutSelection } = useProjectsOrechstrator()
 </script>
 
 <template>
-  <section class="d-flex align-center ga-2 justify-space-between">
+  <section class="d-flex align-center ga-2 justify-space-between mb-4">
     <h3 class="page-title" v-text="'All Projects'" />
     <div class="d-flex align-center ga-2 ">
       <VBtn variant="outlined" color="neutral-200 rounded-md bg-white" height="40">

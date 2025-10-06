@@ -124,8 +124,8 @@ function getStatusColor(status: string): { bg: string, text: string } {
 
 <template>
   <VCard
-    v-if="!projects.length" variant="outlined" rounded="lg"
-    class="flex-grow-1 pa-4 bg-white border-0 mt-6"
+    v-if="projects.length" variant="outlined" rounded="lg"
+    class="flex-grow-1 pa-4 bg-white border-0 mt-4"
   >
     <div class="d-flex align-center ga-2 justify-space-between">
       <div class="w-25">

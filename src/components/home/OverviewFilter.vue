@@ -273,14 +273,15 @@ const search = ref('')
               style="height: 70vh"
               show-select
             >
-              <template #item.sensorType="{ item }">
+              <template #[`item.sensorType`]="{ item }">
                 <span v-for="(sensorType, index) in item.sensorType" :key="index">
                   {{ sensorType }} {{ index < item.sensorType.length - 1 ? ', ' : '' }}
                 </span>
               </template>
-              <template #item.status="{ item }">
+              <template #[`item.status`]="{ item }">
                 <span :class="item.status === 'Active' ? 'text-success bg-success-50' : 'text-error bg-error-50'" class="font-500 pa-2 rounded-md" v-text="item.status" />
               </template>
+              <template #bottom />
             </VDataTable>
           </VCard>
         </v-window-item>

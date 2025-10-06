@@ -1,6 +1,7 @@
 import { injectLocal, provideLocal } from '@vueuse/core'
 import useNavActions from '../shared/useNavActions'
 import { useProjectDrawer } from './useProjectDrawer'
+import { usePorjectFilter } from './useProjectFilter'
 
 const PROJECT_ORCHESTRATOR = Symbol('PROJECT_ORCHESTRATOR')
 
@@ -11,6 +12,7 @@ export function useProjectsOrechstrator() {
 
   const navActions = useNavActions()
   const projectDrawer = useProjectDrawer()
+  const projectFilter = usePorjectFilter()
 
   navActions.setActions([
     {
@@ -24,6 +26,8 @@ export function useProjectsOrechstrator() {
   const ctx = {
     drawer: projectDrawer.drawer,
     toggleDrawer: projectDrawer.toggleDrawer,
+
+    layoutSelection: projectFilter.layoutSelection,
   }
   provideLocal(PROJECT_ORCHESTRATOR, ctx)
 
