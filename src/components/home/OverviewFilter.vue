@@ -1,5 +1,20 @@
 <script lang="ts" setup>
+import useNavActions from '@/composables/shared/useNavActions'
 import SvgIcon from '../app/SvgIcon.vue'
+
+const { setActions } = useNavActions()
+
+setActions([
+  {
+    label: 'Upload Data',
+    icon: 'export (1)',
+    color: 'brand-400',
+    variant: 'elevated',
+    onClick: () => {
+      console.error('Upload Data')
+    },
+  },
+])
 
 const items = [
   {

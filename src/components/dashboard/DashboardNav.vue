@@ -1,5 +1,6 @@
 <script setup>
 import { useDisplay } from 'vuetify'
+import useNavActions from '@/composables/shared/useNavActions'
 import SvgIcon from '../app/SvgIcon.vue'
 
 defineEmits(['railSwitch'])
@@ -10,6 +11,7 @@ const breadcrumbs = [
 ]
 
 const { lgAndUp } = useDisplay()
+const { actions } = useNavActions()
 </script>
 
 <template>
@@ -47,11 +49,21 @@ const { lgAndUp } = useDisplay()
       </template>
 
       <v-divider class="mx-2 my-auto" style="height: 28px " vertical :thickness="2" />
-      <VBtn variant="elevated" flat rounded="md" color="brand-400" height="40">
+      <VBtn
+        v-for="action in actions"
+        v-show="action.visible !== false"
+        :key="action.label"
+        :color="action.color"
+        :variant="action.variant"
+        flat
+        rounded="md"
+        height="40"
+        @click="action.onClick"
+      >
         <div class="d-flex align-center ga-2">
-          <SvgIcon name="export (1)" />
+          <SvgIcon :name="action.icon" />
           <p class="text-capitalize font-600">
-            Upload Data
+            {{ action.label }}
           </p>
         </div>
       </VBtn>

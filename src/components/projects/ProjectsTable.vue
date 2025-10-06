@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type { VDataTable } from 'vuetify/components'
-import { useProjectsOrechstrator } from '@/composables/Projects/useProjectsOrechstrator'
+import { useProjectsOrechstrator } from '@/composables/projects/useProjectsOrechstrator'
 import SvgIcon from '../app/SvgIcon.vue'
 
 const { toggleDrawer } = useProjectsOrechstrator()

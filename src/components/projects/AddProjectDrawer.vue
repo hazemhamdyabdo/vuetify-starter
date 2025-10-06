@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useProjectsOrechstrator } from '@/composables/Projects/useProjectsOrechstrator'
+import { useProjectsOrechstrator } from '@/composables/projects/useProjectsOrechstrator'
 
 const { drawer } = useProjectsOrechstrator()
 </script>
