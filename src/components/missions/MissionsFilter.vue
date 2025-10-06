@@ -2,7 +2,9 @@
 import SvgIcon from '@/components/app/SvgIcon.vue'
 import SegmentToggle from '../app/SegmentToggle.vue'
 
-const layoutSelection = ref<'grid' | 'list'>('grid')
+const layoutSelection = defineModel<'grid' | 'list'>({
+  default: 'grid',
+})
 </script>
 
 <template>

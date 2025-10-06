@@ -1,8 +1,6 @@
 <script lang="ts" setup>
 import SvgIcon from '../app/SvgIcon.vue'
 
-const router = useRouter()
-
 const flyMissions = [
   {
     id: 1,
