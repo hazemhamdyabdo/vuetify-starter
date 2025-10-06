@@ -10,7 +10,8 @@ const { drawer } = useProjectsOrechstrator()
     temporary
     location="right"
     width="400"
-    style="height: 90vh;"
+    elevation="0"
+    style="height: calc(100% - 60px); top:30px "
     :class="` ${drawer ? 'me-6' : 'me-0'} rounded-lg`"
   >
     <div class="d-flex align-center justify-space-between pa-4">

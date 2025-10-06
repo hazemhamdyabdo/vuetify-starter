@@ -3,6 +3,7 @@ import GPRImg from '@/assets/imgs/GPR.png'
 import HyperspectralImg from '@/assets/imgs/Hyperspectral.png'
 import LIDARImg from '@/assets/imgs/LIDAR.png'
 import MagnetometerImg from '@/assets/imgs/Magnetometer.png'
+import FileUpload from '@/components/common/FileUpload.vue'
 
 const drawer = ref(true)
 
@@ -35,6 +36,16 @@ const sensorTypes = ref([
     checked: false,
   },
 ])
+
+const selectedSensorTypes = computed(() => {
+  return sensorTypes.value.filter(sensor => sensor.checked)
+})
+
+const uploadedFilesData = ref<Record<string, any[]>>({})
+
+function onFilesUploaded(sensorType: string, files: any[]) {
+  uploadedFilesData.value[sensorType] = files
+}
 </script>
 
 <template>
@@ -42,9 +53,10 @@ const sensorTypes = ref([
     v-model="drawer"
     temporary
     location="right"
-    width="400"
-    style="height: 90vh;"
-    :class="` ${drawer ? 'me-6' : 'me-0'} rounded-lg`"
+    width="500"
+    elevation="0"
+    style="height: calc(100% - 60px); top:30px "
+    :class="` ${drawer ? 'me-6' : 'me-0'} rounded-lg `"
   >
     <div class="d-flex align-center justify-space-between pa-4">
       <h3 class="text-16">
@@ -58,7 +70,7 @@ const sensorTypes = ref([
     <v-divider />
 
     <section class=" d-flex flex-column" style="height: 92%;">
-      <div class="flex-grow-1">
+      <div class="flex-grow-1 overflow-y-auto overflow-x-hidden" style="max-height: calc(100% - 100px);">
         <VRow class="pa-4 flex-grow-1">
           <VCol cols="12">
             <label for="upload_name" class="text-neutral-700 text-14 font-500">
@@ -98,6 +110,20 @@ const sensorTypes = ref([
                 </VCard>
               </VCol>
             </VRow>
+          </VCol>
+
+          <!-- Upload Sections for Selected Sensor Types -->
+          <VCol v-if="selectedSensorTypes.length > 0" cols="12" class="mt-4">
+            <div v-for="sensorType in selectedSensorTypes" :key="sensorType.id" class="mb-6">
+              <h4 class="text-neutral-700 text-14 font-500 mb-3">
+                Upload {{ sensorType.name }} Sensor Files
+              </h4>
+              <FileUpload
+                :sensor-type="sensorType.name"
+                accept="image/jpeg, image/png, image/jpg, application/pdf"
+                @files-uploaded="(files) => onFilesUploaded(sensorType.name, files)"
+              />
+            </div>
           </VCol>
         </VRow>
       </div>
