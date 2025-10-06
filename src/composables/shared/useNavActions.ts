@@ -4,6 +4,7 @@ interface NavAction {
   label: string
   icon?: string
   color?: string
+  textColor?: string
   variant?: 'elevated' | 'outlined' | 'flat'
   visible?: boolean
   onClick?: () => void

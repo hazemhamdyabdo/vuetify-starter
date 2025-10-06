@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import SvgIcon from '../app/SvgIcon.vue'
 
+const router = useRouter()
+
 const folders = [
   {
     name: 'TerraScan',
@@ -86,7 +88,14 @@ const folders = [
     lastUpdated: '15 Oct, 2025',
     files: 30,
   },
-]
+].map((folder, index) => ({
+  ...folder,
+  id: index + 1,
+}))
+
+function goToMissonsPage(id: number) {
+  router.push({ name: 'missions', params: { projectId: id } })
+}
 </script>
 
 <template>
@@ -111,6 +120,7 @@ const folders = [
             variant="flat"
             rounded="lg"
             height="100%"
+            @click="goToMissonsPage(folder.id)"
           >
             <section class="d-flex flex-column ga-6">
               <div class="d-flex justify-space-between">

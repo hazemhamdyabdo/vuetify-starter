@@ -47,10 +47,29 @@ const { actions } = useNavActions()
           <SvgIcon name="search-normal" />
         </VBtn>
       </template>
+      <VBtn
+        v-for="action in actions.slice(1)"
+        v-show="action.visible !== false"
+        :key="action.label"
+        :color="action.color"
+        :variant="action.variant"
+        flat
+        rounded="md"
+        height="40"
+        class="ms-3"
+        @click="action.onClick"
+      >
+        <div class="d-flex align-center ga-2">
+          <SvgIcon :name="action.icon" />
+          <p class="text-capitalize font-600 " :class="action.textColor ? `text-${action.textColor}` : ''">
+            {{ action.label }}
+          </p>
+        </div>
+      </VBtn>
 
       <v-divider class="mx-2 my-auto" style="height: 28px " vertical :thickness="2" />
       <VBtn
-        v-for="action in actions"
+        v-for="action in actions.slice(0, 1)"
         v-show="action.visible !== false"
         :key="action.label"
         :color="action.color"
@@ -62,7 +81,7 @@ const { actions } = useNavActions()
       >
         <div class="d-flex align-center ga-2">
           <SvgIcon :name="action.icon" />
-          <p class="text-capitalize font-600">
+          <p class="text-capitalize font-600" :class="action.textColor ? `text-${action.textColor}` : ''">
             {{ action.label }}
           </p>
         </div>
