@@ -27,12 +27,12 @@ const layoutSelection = ref('list')
         v-model="layoutSelection" mandatory variant="elevated" class="rounded-md" color="white"
         base-color="neutral-100"
       >
-        <v-btn value="list">
-          <SvgIcon name="folder-open" />
+        <v-btn value="grid">
+          <SvgIcon name="row-vertical" />
         </v-btn>
 
-        <v-btn value="grid">
-          <SvgIcon name="document-text" />
+        <v-btn value="list">
+          <SvgIcon name="folder-open" />
         </v-btn>
       </v-btn-toggle>
     </div>
