@@ -1,22 +1,24 @@
 <script lang="ts" setup>
-const drawer = ref(false)
+import { useMissionsOrchestrator } from '@/composables/missions/useMissionsOrchestrator'
+
+const { createMissionDrawer } = useMissionsOrchestrator()
 </script>
 
 <template>
   <v-navigation-drawer
-    v-model="drawer"
+    v-model="createMissionDrawer"
     temporary
     location="right"
     width="400"
     elevation="0"
     style="height: calc(100% - 60px); top:30px "
-    :class="` ${drawer ? 'me-6' : 'me-0'} rounded-lg`"
+    :class="` ${createMissionDrawer ? 'me-6' : 'me-0'} rounded-lg`"
   >
     <div class="d-flex align-center justify-space-between pa-4">
       <h3 class="text-16">
         Create Mission
       </h3>
-      <VBtn icon variant="outlined" color="neutral-200" rounded="md" max-height="30" width="30" @click="drawer = false">
+      <VBtn icon variant="outlined" color="neutral-200" rounded="md" max-height="30" width="30" @click="createMissionDrawer = false">
         <VIcon icon="mdi-close" color="neutral-700" size="16" />
       </VBtn>
     </div>
@@ -66,7 +68,7 @@ const drawer = ref(false)
             color="neutral-200"
             flat
             width="100"
-            @click="drawer = false"
+            @click="createMissionDrawer = false"
           >
             <div class="d-flex align-center ga-2">
               <p class="text-capitalize text-neutral-600 font-600">
@@ -79,7 +81,7 @@ const drawer = ref(false)
             variant="elevated"
             flat
             width="100"
-            @click="drawer = false"
+            @click="createMissionDrawer = false"
           >
             <div class="d-flex align-center ga-2">
               <p class="text-capitalize text-white font-600">

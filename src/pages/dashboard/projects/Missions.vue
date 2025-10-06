@@ -4,34 +4,9 @@ import MissionsFilter from '@/components/missions/MissionsFilter.vue'
 import MissionsGrid from '@/components/missions/MissionsGrid.vue'
 import MissionsTable from '@/components/missions/MissionsTable.vue'
 import UploadDataDrawer from '@/components/missions/UploadDataDrawer.vue'
-import useNavActions from '@/composables/shared/useNavActions'
+import { useMissionsOrchestrator } from '@/composables/missions/useMissionsOrchestrator'
 
-const navActions = useNavActions()
-
-navActions.setActions([
-  {
-    label: 'Create Mission',
-    icon: 'add',
-    color: 'brand-400',
-    variant: 'elevated',
-    onClick: () => {
-      console.error('cliked two')
-    },
-  },
-  {
-    label: 'Upload Data',
-    icon: 'export-circle-01',
-    color: 'neutral-200',
-    textColor: 'neutral-900',
-    variant: 'outlined',
-    onClick: () => {
-      console.error('clicked')
-    },
-  },
-
-])
-
-const layoutSelection = ref<'grid' | 'list'>('grid')
+const { layoutSelection } = useMissionsOrchestrator()
 </script>
 
 <template>

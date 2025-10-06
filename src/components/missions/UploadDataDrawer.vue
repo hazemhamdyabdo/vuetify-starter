@@ -4,8 +4,9 @@ import HyperspectralImg from '@/assets/imgs/Hyperspectral.png'
 import LIDARImg from '@/assets/imgs/LIDAR.png'
 import MagnetometerImg from '@/assets/imgs/Magnetometer.png'
 import FileUpload from '@/components/common/FileUpload.vue'
+import { useMissionsOrchestrator } from '@/composables/missions/useMissionsOrchestrator'
 
-const drawer = ref(true)
+const { uploadDataDrawer } = useMissionsOrchestrator()
 
 const imageMap: Record<string, string> = {
   LIDAR: LIDARImg,
@@ -50,19 +51,19 @@ function onFilesUploaded(sensorType: string, files: any[]) {
 
 <template>
   <v-navigation-drawer
-    v-model="drawer"
+    v-model="uploadDataDrawer"
     temporary
     location="right"
     width="500"
     elevation="0"
     style="height: calc(100% - 60px); top:30px "
-    :class="` ${drawer ? 'me-6' : 'me-0'} rounded-lg `"
+    :class="` ${uploadDataDrawer ? 'me-6' : 'me-0'} rounded-lg `"
   >
     <div class="d-flex align-center justify-space-between pa-4">
       <h3 class="text-16">
         Upload Data
       </h3>
-      <VBtn icon variant="outlined" color="neutral-200" rounded="md" max-height="30" width="30" @click="drawer = false">
+      <VBtn icon variant="outlined" color="neutral-200" rounded="md" max-height="30" width="30" @click="uploadDataDrawer = false">
         <VIcon icon="mdi-close" color="neutral-700" size="16" />
       </VBtn>
     </div>
@@ -135,7 +136,7 @@ function onFilesUploaded(sensorType: string, files: any[]) {
             color="neutral-200"
             flat
             width="100"
-            @click="drawer = false"
+            @click="uploadDataDrawer = false"
           >
             <div class="d-flex align-center ga-2">
               <p class="text-capitalize text-neutral-600 font-600">
@@ -148,7 +149,7 @@ function onFilesUploaded(sensorType: string, files: any[]) {
             variant="elevated"
             flat
             width="100"
-            @click="drawer = false"
+            @click="uploadDataDrawer = false"
           >
             <div class="d-flex align-center ga-2">
               <p class="text-capitalize text-white font-600">
