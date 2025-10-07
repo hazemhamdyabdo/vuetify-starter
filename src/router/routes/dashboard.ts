@@ -38,5 +38,10 @@ export const dashboard = [
 
     ],
   },
+  {
+    name: 'playground',
+    path: '/playground',
+    component: () => import('@/pages/Playground.vue'),
+  },
 
 ]

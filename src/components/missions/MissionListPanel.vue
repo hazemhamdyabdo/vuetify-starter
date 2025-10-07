@@ -113,7 +113,7 @@ const missionTabs = [
 </script>
 
 <template>
-  <VCard class="bg-white pa-4" variant="flat" rounded="lg">
+  <VCard class="bg-white pa-4" variant="flat" rounded="lg" style="height: calc(100vh - 200px); overflow-y: auto">
     <v-tabs
       v-model="activeFilter"
       class="pa-2  text-neutral-500 rounded-lg mb-2 bg-neutral-25"
