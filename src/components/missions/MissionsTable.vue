@@ -1,8 +1,12 @@
 <script lang="ts" setup>
 import type { VDataTable } from 'vuetify/components'
+import AppBagination from '../app/AppBagination.vue'
 import SvgIcon from '../app/SvgIcon.vue'
 
 const search = ref('')
+
+const currentPage = ref(1)
+const itemsPerPage = ref(10)
 const headers: VDataTable['$props']['headers'] = [
   { title: 'Area East', key: 'area', align: 'start', sortable: true },
   { title: 'Geotag', key: 'geotag', sortable: false },
@@ -12,7 +16,7 @@ const headers: VDataTable['$props']['headers'] = [
   { title: '', key: 'actions', sortable: false },
 ]
 
-const projects: VDataTable['$props']['items'] = [
+const missions: VDataTable['$props']['items'] = [
   { area: 'Area_East', geotag: '(32.7767,36.50)', sensorType: 'Hyperspectral', status: 'Processing', timeInfo: '00:03:25' },
   { area: 'Site_North', geotag: '(32.7768,37.70)', sensorType: 'Hyperspectral', status: 'Ready to Pre-Process', timeInfo: '00:03:26' },
   { area: 'Mission_02', geotag: '(32.7769,38.90)', sensorType: 'Hyperspectral', status: 'Finished', timeInfo: '00:03:27' },
@@ -48,11 +52,32 @@ const statusColors: { [key: string]: { bg: string, text: string } } = {
 function getStatusColor(status: string): { bg: string, text: string } {
   return statusColors[status]!
 }
+const filteredMissions = computed(() => {
+  if (!search.value)
+    return missions
+
+  return missions.filter(project =>
+    Object.values(project).some(value =>
+      String(value).toLowerCase().includes(search.value.toLowerCase()),
+    ),
+  )
+})
+
+const paginatedMissions = computed(() => {
+  const start = (currentPage.value - 1) * itemsPerPage.value
+  const end = start + itemsPerPage.value
+  return filteredMissions.value.slice(start, end)
+})
+const totalItems = computed(() => missions.length)
+
+watch(search, () => {
+  currentPage.value = 1
+})
 </script>
 
 <template>
   <VCard
-    v-if="projects.length" variant="outlined" rounded="lg"
+    v-if="missions.length" variant="outlined" rounded="lg"
     class="flex-grow-1 pa-4 bg-white border-0 mt-4"
   >
     <div class="d-flex align-center ga-2 justify-space-between">
@@ -79,7 +104,8 @@ function getStatusColor(status: string): { bg: string, text: string } {
       item-value="id"
       fixed-header
       :headers="headers"
-      :items="projects"
+      :items="paginatedMissions"
+      :items-per-page="itemsPerPage"
       class="group-data-table mt-4"
       style="height: 70vh"
       show-select
@@ -92,7 +118,13 @@ function getStatusColor(status: string): { bg: string, text: string } {
           <SvgIcon name="more" />
         </VBtn>
       </template>
-      <template #bottom />
+      <template #bottom>
+        <AppBagination
+          v-model:current-page="currentPage"
+          v-model:items-per-page="itemsPerPage"
+          :total-items="totalItems"
+        />
+      </template>
     </VDataTable>
   </VCard>
   <div v-else class="d-flex flex-column align-center justify-center h-100 ga-2">

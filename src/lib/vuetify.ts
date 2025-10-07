@@ -44,6 +44,9 @@ export default createVuetify({
     VTextField: {
       variant: 'outlined',
     },
+    VDataTable: {
+      hideDefaultFooter: true,
+    },
   },
   locale: {
     adapter: createVueI18nAdapter({

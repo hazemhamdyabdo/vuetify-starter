@@ -1,11 +1,14 @@
 <script lang="ts" setup>
 import type { VDataTable } from 'vuetify/components'
 import { useProjectsOrechstrator } from '@/composables/projects/useProjectsOrechstrator'
+import AppBagination from '../app/AppBagination.vue'
 import SvgIcon from '../app/SvgIcon.vue'
 
 const { toggleDrawer } = useProjectsOrechstrator()
 
 const search = ref('')
+const currentPage = ref(1)
+const itemsPerPage = ref(10)
 const headers: VDataTable['$props']['headers'] = [
   { key: 'areaName', title: 'Area East' },
   { key: 'geotag', title: 'Geotag' },
@@ -120,6 +123,29 @@ const statusColors: { [key: string]: { bg: string, text: string } } = {
 function getStatusColor(status: string): { bg: string, text: string } {
   return statusColors[status]!
 }
+
+const filteredProjects = computed(() => {
+  if (!search.value)
+    return projects
+
+  return projects.filter(project =>
+    Object.values(project).some(value =>
+      String(value).toLowerCase().includes(search.value.toLowerCase()),
+    ),
+  )
+})
+
+const paginatedProjects = computed(() => {
+  const start = (currentPage.value - 1) * itemsPerPage.value
+  const end = start + itemsPerPage.value
+  return filteredProjects.value.slice(start, end)
+})
+
+const totalItems = computed(() => filteredProjects.value.length)
+
+watch(search, () => {
+  currentPage.value = 1
+})
 </script>
 
 <template>
@@ -151,7 +177,8 @@ function getStatusColor(status: string): { bg: string, text: string } {
       item-value="id"
       fixed-header
       :headers="headers"
-      :items="projects"
+      :items-per-page="itemsPerPage"
+      :items="paginatedProjects"
       class="group-data-table mt-4"
       style="height: 70vh"
       show-select
@@ -164,7 +191,13 @@ function getStatusColor(status: string): { bg: string, text: string } {
           <SvgIcon name="more" />
         </VBtn>
       </template>
-      <template #bottom />
+      <template #bottom>
+        <AppBagination
+          v-model:current-page="currentPage"
+          v-model:items-per-page="itemsPerPage"
+          :total-items="totalItems"
+        />
+      </template>
     </VDataTable>
   </VCard>
   <div v-else class="d-flex flex-column align-center justify-center h-100 ga-2">
